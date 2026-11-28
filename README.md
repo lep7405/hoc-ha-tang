@@ -5,6 +5,7 @@ Ghi chép tự học AWS và Cloudflare: làm gì, vì sao, lỗi gặp phải.
 - Xem: https://bai.phuoc-review-app-1.uk/hoc/
 - `site/aws/`: nhật ký setup AWS (nội dung trong `app.js`, mảng `PAGES`). Chuyển từ repo `aws-hoc-setup` (đã archive 26/11/2026).
 - `site/cloudflare/`: học Cloudflare (nội dung trong `data.js`, mảng `PAGES`; `app.js` chỉ dựng trang).
+- `site/mang/`: mạng máy tính cho IT helpdesk (nội dung trong `data*.js`, công cụ tính subnet/VLSM trong `tools.js`). IP ví dụ chỉ dùng dải nội bộ và dải dành cho tài liệu (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24); `scripts/check.sh` chặn IP public khác.
 - Trang tĩnh, không cần build. Mở `site/index.html` trực tiếp cũng được.
 
 ## Chạy ở đâu
