@@ -9,16 +9,16 @@ Ghi chép tự học AWS và Cloudflare: làm gì, vì sao, lỗi gặp phải.
 - Trang tĩnh, không cần build. Mở `site/index.html` trực tiếp cũng được.
 
 ## Chạy ở đâu
-- VPS: https://bai.phuoc-review-app-1.uk/hoc/ (GitHub Actions deploy mỗi lần push).
+- Máy chủ ở nhà (từ 04/12/2026, trước đó là VPS): https://bai.phuoc-review-app-1.uk/hoc/, ra internet qua Cloudflare Tunnel. GitHub Actions deploy mỗi lần push.
 - EC2 lab AWS: `http://<IP EC2>/hoc-ha-tang/` (cron `git pull` 10 phút/lần, cách dựng ở trang AWS → "Deploy trang này lên EC2"). `/aws-hoc-setup/` cũ chuyển hướng về đây.
 
 ## Deploy
 Push lên `main` → GitHub Actions:
 1. `check`: `scripts/check.sh` (cú pháp JS, file thiếu, IP/secret lộ).
-2. `deploy`: SSH vào VPS bằng key chỉ chạy được `/usr/local/bin/hoc-deploy` (bản trong repo: `deploy/hoc-deploy`). Lệnh này kéo `origin/main` (chỉ fast-forward), chép `site/` sang `public/`, gắn `?v=<commit>` cho JS/CSS để Cloudflare và trình duyệt không giữ bản cũ, rồi khởi động lại container `hoc-ha-tang-web-1`.
+2. `deploy`: vào tailnet bằng Tailscale (máy chủ không có IP công khai), rồi SSH vào bằng key chỉ chạy được `~/bin/hoc-deploy` (bản trong repo: `deploy/hoc-deploy`). Lệnh này kéo `origin/main` (chỉ fast-forward), chép `site/` sang `public/`, gắn `?v=<commit>` cho JS/CSS để Cloudflare và trình duyệt không giữ bản cũ, rồi khởi động lại container `hoc-ha-tang-web-1`.
 3. Tải lại trang, kiểm đã đúng commit.
 
-Secret của repo: `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`, `VPS_HOST`.
+Secret của repo: `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`, `VPS_HOST`, `VPS_USER`, `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`.
 
 Server: `/opt/hoc-ha-tang`, container nginx `hoc-web` trên mạng `vocab-edge`. Gateway chung chuyển `bai.phuoc-review-app-1.uk/hoc/` vào container này (route nằm ở repo `simple-app-vocab`, file `deploy/nginx-domain.conf`).
 
